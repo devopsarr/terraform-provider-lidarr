@@ -27,10 +27,10 @@ func TestAccArtistDataSource(t *testing.T) {
 			},
 			// Read testing
 			{
-				Config: testAccArtistResourceConfig("Ludwig van Beethoven", "Ludwig_Van_Beethoven", "1f9df192-a621-4f54-8850-2c5373b7eac9") + testAccArtistDataSourceConfig("lidarr_artist.test.foreign_artist_id"),
+				Config: testAccArtistResourceConfig("Linkin Park", "Linkin_Park", "f59c5520-5f46-4d2c-b2c4-822eabf53419") + testAccArtistDataSourceConfig("lidarr_artist.test.foreign_artist_id"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttrSet("data.lidarr_artist.test", "id"),
-					resource.TestCheckResourceAttr("data.lidarr_artist.test", "artist_name", "Ludwig van Beethoven"),
+					resource.TestCheckResourceAttr("data.lidarr_artist.test", "artist_name", "Linkin Park"),
 				),
 			},
 		},
